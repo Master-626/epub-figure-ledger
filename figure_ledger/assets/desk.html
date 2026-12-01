@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{JS_HASH}}'; style-src 'sha256-{{CSS_HASH}}'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Figure Ledger | Edition proof desk</title><style>{{CSS}}</style></head><body>
+<a class="skip" href="#spread">Skip to facing proofs</a>
+<header><div class="brand"><svg aria-hidden="true" width="36" height="40" viewBox="0 0 36 40" fill="none"><path d="M3 3h26v28H3z" stroke="#edbfcf" stroke-width="2"/><path d="M8 9h24v28H8z" fill="#f8f4ea"/><path d="M13 15h12m-12 5h8m-8 5h8" stroke="#34323b" stroke-width="1.5"/><path d="m20 27 3 3 9-11" stroke="#aa315c" stroke-width="2.4"/></svg><div><strong>Figure Ledger</strong><span>EPUB edition proof desk</span></div></div>
+<div class="nav"><button id="help">Reading guide</button><button id="handoff">Review handoff</button></div></header>
+<main><section class="desk-head"><div><h1>Edition comparison</h1><p>Check each figure where it appears, not just the image file.</p></div><div class="seal"><span>Version-bound review</span><div id="bind-short"></div></div></section>
+<div id="counters" aria-label="Comparison summary"></div><div id="warnings" hidden></div>
+<div class="workspace"><aside id="index"><div class="side-head"><h2>Occurrence index</h2><span id="row-count"></span></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a figure, text or ID" aria-label="Search occurrences"></label>
+<div class="filters"><select id="state" aria-label="Filter by comparison state"><option value="">All states</option></select><select id="review" aria-label="Filter by decision"><option value="">All decisions</option><option value="open">Unmarked</option><option value="revise">Revise</option><option value="accept">Accept</option><option value="defer">Defer</option></select></div>
+<div id="rows"></div><div class="index-nav"><span id="range" aria-live="polite"></span><div><button id="prev" aria-label="Previous page">‹</button><button id="next" aria-label="Next page">›</button></div></div></aside>
+<div class="proof-area"><section id="spread" aria-labelledby="proof-title"><div class="spread-head"><div><span class="folio" id="folio"></span><h2 id="proof-title">Facing proofs</h2></div><div id="mark"></div></div>
+<p id="explain"></p><div class="flags" id="flags"></div><div class="pair" id="pair"></div></section>
+<section id="review-block"><div class="review-head"><div><h2>Review marks</h2><p>Mark the disposition of this occurrence. No changes are written into either book.</p></div><span id="saved"></span></div><div id="prior"></div><div id="field-choices"></div>
+<div class="decision-bar"><label>Disposition<select id="action"><option value="">Choose a decision</option><option value="accept">Accept finding</option><option value="revise">Request revision</option><option value="defer">Defer judgment</option></select></label><label class="note">Editorial note<textarea id="note" rows="2" placeholder="Optional. Notes travel with the handoff."></textarea></label></div><div class="buttons"><button class="major" id="save">Record mark</button><button id="clear">Clear mark</button><span id="edit-msg" role="status"></span></div></section>
+</div></div></main>
+<footer><span>Figure Ledger</span><span>A review record, not an accessibility certification.</span></footer>
+<dialog id="dialog"><div class="dialog-top"><b>Figure Ledger</b><button id="close" aria-label="Close dialog">×</button></div><div id="dialog-body"></div></dialog>
+<noscript>Use the JSON report and CLI if JavaScript is unavailable.</noscript>
+<script type="application/json" id="data">{{DATA}}</script><script>{{JS}}</script></body></html>

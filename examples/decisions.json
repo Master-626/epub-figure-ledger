@@ -1,0 +1,27 @@
+{
+  "binding": {
+    "after_sha256": "815877c71074f3f9f3e43ad688d5bb21658f6c61caf28031f311ae6c3d914563",
+    "before_sha256": "5a9ea9668b5935ae8a9cbf37554a2b95605a6ba0391d487336a0c2a53fa1e72c",
+    "prior_sha256": "2bdeadd78712f4d9721fd396b536139826ba6279917f219defd8d2a6ae2e6b36"
+  },
+  "decisions": [
+    {
+      "action": "accept",
+      "fields": {
+        "alt": "inherit",
+        "decorative": "inherit"
+      },
+      "note": "Carried only the explicitly recorded baseline decisions for the datum.",
+      "row_id": "F001"
+    },
+    {
+      "action": "revise",
+      "fields": {
+        "alt": "defer"
+      },
+      "note": "The drawing changed. Recheck whether the old description still names the visible parts.",
+      "row_id": "F002"
+    }
+  ],
+  "schema": 1
+}

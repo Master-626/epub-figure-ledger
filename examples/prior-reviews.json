@@ -1,0 +1,76 @@
+{
+  "edition_sha256": "5a9ea9668b5935ae8a9cbf37554a2b95605a6ba0391d487336a0c2a53fa1e72c",
+  "records": [
+    {
+      "asset_sha256": "ff37b6ea6abb2a7b923fe7544cb2a30748ee39846700594e0a097ecedb6e7a13",
+      "chapter": "EPUB/text/quay.xhtml",
+      "fields": {
+        "alt": {
+          "note": "Baseline copy review: retain the cross and central punch; both identify the datum disc.",
+          "status": "approved"
+        },
+        "decorative": {
+          "note": "The datum disc illustrates the reference point in the adjacent text. It is informative.",
+          "status": "approved"
+        }
+      },
+      "ordinal": 1
+    },
+    {
+      "asset_sha256": "f0e62d78708dea8be6c7274d5f060587e602ea99926e96565cdaa2547b55dcc0",
+      "chapter": "EPUB/text/quay.xhtml",
+      "fields": {
+        "alt": {
+          "note": "Baseline copy review covered the copper float and its leader line in the first diagram.",
+          "status": "approved"
+        }
+      },
+      "ordinal": 2
+    },
+    {
+      "asset_sha256": "1da43c649b1ab21fd8386ddcdb5291b50048f85ac86ac90768e516d40b1c7056",
+      "chapter": "EPUB/text/quay.xhtml",
+      "fields": {
+        "longdesc": {
+          "note": "Baseline description explains the five-division grouping in English.",
+          "status": "approved"
+        }
+      },
+      "ordinal": 3
+    },
+    {
+      "asset_sha256": "c0bd8dfede50e9162f6db9bb6dfb4330af5c5948d47a2f7c1b8657d3288f4368",
+      "chapter": "EPUB/text/channel.xhtml",
+      "fields": {
+        "decorative": {
+          "note": "The repeated seal is a divider at this placement, not an instructional plate.",
+          "status": "approved"
+        }
+      },
+      "ordinal": 3
+    },
+    {
+      "asset_sha256": "1710da914538dd71b8b1be37914c536a687befef0bd0a0cd873ff0bb7297591a",
+      "chapter": "EPUB/text/channel.xhtml",
+      "fields": {
+        "longdesc": {
+          "note": "The station sequence is described in the original chapter context.",
+          "status": "approved"
+        }
+      },
+      "ordinal": 1
+    },
+    {
+      "asset_sha256": "c9f3ed9ebc7a01d9f540c99db6ce8c035cfcff97276ef83fe6d2079996ab941f",
+      "chapter": "EPUB/text/locker.xhtml",
+      "fields": {
+        "alt": {
+          "note": "These duplicate tags need editorial disambiguation before any reuse.",
+          "status": "revise"
+        }
+      },
+      "ordinal": 2
+    }
+  ],
+  "schema": 1
+}
