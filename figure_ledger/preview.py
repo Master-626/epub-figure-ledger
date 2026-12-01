@@ -18,6 +18,22 @@ def _chunk(t, data):
     return struct.pack(">I",len(data))+t+data+struct.pack(">I",zlib.crc32(t+data))
 
 
+def _portable_scanlines(data):
+    """Emit RFC 1950/1951 stored blocks; thumbnail bytes do not depend on zlib-ng.
+
+    Input and output dimensions are already bounded. Use explicit block boundaries
+    rather than a machine-dependent compressor heuristic for the canonical report.
+    """
+    body=bytearray(b"\x78\x01")
+    for i in range(0,len(data),65535):
+        block=data[i:i+65535]
+        body.append(int(i+len(block)==len(data)))
+        body.extend(struct.pack("<HH",len(block),len(block)^0xffff))
+        body.extend(block)
+    body.extend(struct.pack(">I",zlib.adler32(data)&0xffffffff))
+    return bytes(body)
+
+
 def _paeth(a,b,c):
     p = a+b-c
     da,db,dc = abs(p-a),abs(p-b),abs(p-c)
@@ -105,5 +121,5 @@ def safe_png(data: bytes) -> str | None:
                 out.append(row[i+channels-1] if channels in {2,4} else 255)
         prev=row
     ihdr=struct.pack(">IIBBBBB",ow,oh,8,6,0,0,0)
-    new=SIG+_chunk(b"IHDR",ihdr)+_chunk(b"IDAT",zlib.compress(out,6))+_chunk(b"IEND",b"")
+    new=SIG+_chunk(b"IHDR",ihdr)+_chunk(b"IDAT",_portable_scanlines(out))+_chunk(b"IEND",b"")
     return base64.b64encode(new).decode("ascii")
