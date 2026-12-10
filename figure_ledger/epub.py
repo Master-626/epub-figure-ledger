@@ -20,6 +20,14 @@ P = "{http://www.idpf.org/2007/opf}"
 C = "{urn:oasis:names:tc:opendocument:xmlns:container}"
 XML = "{http://www.w3.org/XML/1998/namespace}"
 XLINK = "{http://www.w3.org/1999/xlink}"
+TEXT_BREAKS = {X+tag for tag in (
+    "address", "article", "aside", "blockquote", "br", "caption", "dd",
+    "details", "div", "dl", "dt", "fieldset", "figcaption", "figure",
+    "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header",
+    "hgroup", "hr", "legend", "li", "main", "nav", "ol", "p", "pre",
+    "section", "summary", "table", "tbody", "td", "tfoot", "th", "thead",
+    "tr", "ul",
+)}
 MIB = 1024 * 1024
 MAX_BOOK = 96*MIB
 MAX_XML = 4*MIB
@@ -122,12 +130,18 @@ def display_text(el):
     parts=[]
     def add(e):
         if e.tag not in {X+"script",X+"style",S+"script",S+"style"}:
+            # Preserve source line/block boundaries without splitting words
+            # across inline markup. This does not attempt to compute CSS layout.
+            if e.tag in TEXT_BREAKS:
+                parts.append(" ")
             if e.text:
                 parts.append(e.text)
             for child in e:
                 add(child)
                 if child.tail:
                     parts.append(child.tail)
+            if e.tag in TEXT_BREAKS:
+                parts.append(" ")
     add(el)
     value=clean("".join(parts))
     if len(value)>48000:
@@ -424,5 +438,5 @@ def read_edition(path,side,thumbs,warnings):
     data=bounded(path,MAX_BOOK)
     try:
         return sha(data),_parse(data,side,thumbs,warnings)
-    except (zipfile.BadZipFile,zlib.error,UnicodeError,NotImplementedError,RecursionError,RuntimeError,EOFError) as exc:
+    except (zipfile.BadZipFile,zlib.error,UnicodeError,NotImplementedError,RecursionError,RuntimeError,EOFError):
         raise LedgerError("Unreadable, damaged or unsupported EPUB archive.") from None

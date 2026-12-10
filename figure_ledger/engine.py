@@ -154,7 +154,9 @@ def _unique(pairs):
 def read_decisions(path):
     try:
         return json.loads(bounded(path,4*1024*1024).decode("utf-8-sig"),object_pairs_hook=_unique)
-    except (UnicodeError,json.JSONDecodeError,RecursionError):
+    except LedgerError:
+        raise
+    except (UnicodeError,ValueError,RecursionError):
         raise LedgerError("Invalid UTF-8 decisions JSON.") from None
 
 
