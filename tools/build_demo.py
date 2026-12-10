@@ -4,8 +4,8 @@ from pathlib import Path
 import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from figure_ledger import compare,read_decisions
-from figure_ledger.web import render_report
+from figure_ledger import compare,read_decisions  # noqa: E402 - load the local checkout after the path bootstrap
+from figure_ledger.web import render_report  # noqa: E402 - same local-checkout bootstrap
 
 def payload():
     ex=ROOT/"examples"

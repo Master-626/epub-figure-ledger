@@ -5,7 +5,6 @@ import hashlib
 import io
 import json
 from pathlib import Path
-import struct
 import tempfile
 import unittest
 from unittest import mock
