@@ -1,6 +1,8 @@
 .gitattributes
+.github/workflows/ci.yml
 .github/workflows/release.yml
 .gitignore
+CHANGES.md
 LICENSE
 README.md
 README.zh-CN.md
@@ -43,7 +45,11 @@ figure_ledger/preview.py
 figure_ledger/prior.py
 figure_ledger/web.py
 pyproject.toml
+tests/test_browser_gate.py
+tests/test_cli.py
+tests/test_decisions_io.py
 tests/test_engine.py
+tests/test_epub_text.py
 tests/test_examples_books.py
 tests/test_ui_browser.py
 tests/test_ui_preview.py
