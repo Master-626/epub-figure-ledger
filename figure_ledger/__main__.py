@@ -15,6 +15,8 @@ def main(argv=None):
     cp.add_argument("--out",type=Path,required=True,help="new output directory (never overwritten)")
     cp.add_argument("--decisions",type=Path,help="replay a version-bound editorial handoff JSON")
     cp.add_argument("--prior",type=Path,help="read explicit field reviews bound to the before edition")
+    cp.add_argument("--summary-json",action="store_true",
+                    help="print summary JSON to stdout after writing the HTML and JSON reports")
     pt=sub.add_parser("prior-template",help="create an unreviewed single-edition template (never guesses approvals)")
     pt.add_argument("book",type=Path)
     pt.add_argument("--out",type=Path,required=True,help="new JSON file")
@@ -60,7 +62,10 @@ def main(argv=None):
         print("figure-ledger: "+msg,file=sys.stderr)
         return 2
     s=result["summary"]
-    print(f"Figure Ledger: {s['before_occurrences']} before, {s['after_occurrences']} after, {s['decided']} editorial decisions. Private ledger.json and index.html written.")
+    if args.summary_json:
+        print(json.dumps(s,sort_keys=True,allow_nan=False))
+    else:
+        print(f"Figure Ledger: {s['before_occurrences']} before, {s['after_occurrences']} after, {s['decided']} editorial decisions. Private ledger.json and index.html written.")
     return 0
 
 
