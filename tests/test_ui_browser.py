@@ -8,19 +8,37 @@ import tempfile
 import unittest
 from figure_ledger.prior import template
 try:
-    from playwright.sync_api import sync_playwright
+    from playwright.sync_api import Error as PlaywrightError, sync_playwright
 except ImportError:
     sync_playwright=None
 
+    class PlaywrightError(Exception):
+        """Allow the optional browser gate to be tested without Playwright."""
+
 ROOT=Path(__file__).resolve().parents[1]
 EX=ROOT/"examples"
+
+
+def browser_required():
+    return any(os.getenv(k)=="1" for k in ("LANE_REQUIRE_BROWSER","ATLAS_REQUIRE_BROWSER"))
+
+
+def launch_browser(chromium):
+    executable=os.getenv("ATLAS_BROWSER_EXE") or None
+    try:
+        return chromium.launch(executable_path=executable)
+    except PlaywrightError as exc:
+        missing_default=str(exc).startswith("BrowserType.launch: Executable doesn't exist at ")
+        if missing_default and not executable and not browser_required():
+            raise unittest.SkipTest("Install optional Playwright Chromium to run browser acceptance") from exc
+        raise
 
 
 class ProofDesk(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         if not sync_playwright:
-            if any(os.getenv(k)=="1" for k in ("LANE_REQUIRE_BROWSER","ATLAS_REQUIRE_BROWSER")):
+            if browser_required():
                 raise RuntimeError("Browser gate requires Playwright and Chromium")
             raise unittest.SkipTest("Install optional Playwright SDK to run browser acceptance")
         tmp=tempfile.TemporaryDirectory();cls.addClassCleanup(tmp.cleanup);cls.path=Path(tmp.name)
@@ -33,7 +51,7 @@ class ProofDesk(unittest.TestCase):
         subprocess.run([*cls.args,"--out",str(cls.path/"local")],cwd=ROOT,check=True,capture_output=True)
         cls.model=json.loads((cls.path/"local/ledger.json").read_bytes())
         pw=sync_playwright().start();cls.addClassCleanup(pw.stop)
-        cls.b=pw.chromium.launch(executable_path=os.getenv("ATLAS_BROWSER_EXE") or None)
+        cls.b=launch_browser(pw.chromium)
         cls.addClassCleanup(cls.b.close)
 
     def setUp(self):
